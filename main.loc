@@ -28,7 +28,7 @@ module alnqc
   , readOriginText
   )
 
-import bio
+import bio/bio
 
 --' What QC needs about the references a mapper's hits number
 --'
@@ -47,16 +47,17 @@ record AlnQcRefs where
   --' Biotype names
   biotypeNames :: [Str]
 
---' A mapper's references annotated from transcript genes
+--' A mapper's references annotated from their genes
 --'
---' A reference no transcript names (a decoy) has no gene or biotype; a
---' transcript without a biotype gets "unknown".
+--' A reference no gene names (a decoy) has no gene or biotype; a gene
+--' without a biotype gets "unknown". Genes are numbered by ID, in order of
+--' first appearance among the references.
 alnQcRefs ::
   --' Name of each reference, in hit order
   [Str] ->
   --' Length of each reference, in hit order
   [Int] ->
-  [TxGene] ->
+  [GeneInfo] ->
   AlnQcRefs
 
 --' A transcript's coverage at its 100 sample positions
@@ -93,7 +94,7 @@ record AlnQc where
 alnQcPairs :: AlnQcRefs -> [ReadPair] -> [FragHits] -> AlnQc
 
 --' The QC of a batch of single-end reads and their placements
-alnQcReads :: AlnQcRefs -> [FastqEntry] -> [FragHits] -> AlnQc
+alnQcReads :: AlnQcRefs -> [SeqRead] -> [FragHits] -> AlnQc
 
 --' Merge two alignment QC summaries
 mergeAlnQc :: AlnQc -> AlnQc -> AlnQc

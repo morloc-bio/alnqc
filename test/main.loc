@@ -5,21 +5,15 @@ module alnqc.test (test)
 
 import root
 import root-py
-import bio
-import alnqc
+import bio/bio
+import bio/convert
+import bio/alnqc
 import unittest
-
-record Py => FragHits = "dict"
-record Py => TxHit = "dict"
-record Py => TxGene = "dict"
-record Py => AlnQcRefs = "dict"
-record Py => AlnQc = "dict"
-record Py => TxPoints = "dict"
 
 source Py from "alnqc-test.py"
   ( "ref_names" as refNames
   , "ref_lengths" as refLengths
-  , "tx_genes" as txGeneList
+  , "tx_genes" as geneList
   , "placements" as placements
   , "write_pairs" as writePairs
   , "check" as checkQc
@@ -28,14 +22,14 @@ source Py from "alnqc-test.py"
 
 refNames :: [Str]
 refLengths :: [Int]
-txGeneList :: [TxGene]
+geneList :: [GeneInfo]
 placements :: [FragHits]
 writePairs :: <IO> Str
 checkQc :: AlnQc -> AlnQcRefs -> [Int] -> [(Int, Real)] -> Str
 checkReports :: Str -> Str -> Str -> Str -> Str -> Str
 
 refs :: AlnQcRefs
-refs = alnQcRefs refNames refLengths txGeneList
+refs = alnQcRefs refNames refLengths geneList
 
 halves :: [a] -> ([a], [a])
 halves xs = (.[0:20] xs, .[20:] xs)

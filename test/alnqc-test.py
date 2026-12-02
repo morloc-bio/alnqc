@@ -7,9 +7,8 @@ L1, L2 = 50, 40
 NAMES = ["t0", "t1", "t2", "chr1", "u0", "u1"]
 LENGTHS = [1000, 1000, 500, 10000, 800, 800]
 TXGENES = [
-    {"tx": "t0", "gene": "g0", "geneName": "G0", "biotype": "protein_coding"},
-    {"tx": "t1", "gene": "g0", "geneName": "G0", "biotype": "protein_coding"},
-    {"tx": "t2", "gene": "g1", "geneName": "G1", "biotype": "rRNA"},
+    {"id": "g0", "name": "G0", "biotype": "protein_coding", "txs": ["t0", "t1"]},
+    {"id": "g1", "name": "G1", "biotype": "rRNA", "txs": ["t2"]},
 ]
 
 
